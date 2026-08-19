@@ -1,0 +1,6 @@
+[X-GNOME-Metatheme]
+Name=Aura
+Type=X-GNOME-Metatheme
+Comment=Aura theme
+Encoding=UTF-8
+GtkTheme=Aura
