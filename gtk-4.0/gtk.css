@@ -1,0 +1,793 @@
+/* Code for glow on window buttons */
+windowcontrols button image:not(:hover) {
+background: transparent;
+}
+
+windowcontrols button.close image:hover {
+  color: rgba(214, 0, 0, 1);
+  box-shadow: 0px 0px 10px rgba(200, 0, 0, 0.4);
+  transition: all 0.1s ease-in-out;
+  
+}
+windowcontrols button.close image:active {
+  color: rgba(155, 0, 0, 1);
+  box-shadow: inset 0px 0px 3px rgba(200, 0, 0, 0.4);
+  transition: all 0.1s ease-in-out;
+  
+}
+
+windowcontrols button image:hover {
+  color: alpha(@accent_color, 1);
+  box-shadow: 0px 0px 10px alpha(@accent_color, 0.4);
+  transition: all 0.1s ease-in-out;
+  
+}
+
+windowcontrols button image:active {
+  color: alpha(@accent_color, 0.8);
+  box-shadow: inset 0px 0px 3px alpha(@accent_color, 0.4);
+  transition: all 0.1s ease-in-out;
+}
+
+windowcontrols button image {
+    -gtk-icon-transform: scale(1);
+    transition: all 150ms ease; /* for hover/press animations */
+}
+
+windowcontrols button image:active {
+    -gtk-icon-transform: scale(0.8); /* grows 10% */
+}
+
+.end > button:hover {
+  box-shadow: none
+}
+/* End of code for glow on window buttons */
+
+/* Hover and active states for various buttons around the OS */
+.text-button.suggested-action {
+	--ac: alpha(@accent_color, 0.8);
+	background: linear-gradient(oklch(from var(--ac) l c h / alpha), oklch(from var(--ac) calc(l - 0.2) c h / alpha));
+  color: #fff;
+  box-shadow: 0px 1px 5px rgba(0, 0, 0, 0.2), inset 0px 2px 3px rgba(255, 255, 255, 0.3), inset 0px -1px 3px rgba(0, 0, 0, 0.3)
+}
+
+.text-button{
+  box-shadow: 0px 1px 5px rgba(0, 0, 0, 0.2), inset 0px 2px 3px rgba(255, 255, 255, 0.3), inset 0px -1px 3px rgba(0, 0, 0, 0.3)
+}
+
+.text-button:active {
+	box-shadow: inset 0px 0px 3px rgba(50, 50, 50, 0.4);
+}
+
+.text-button:hover {
+	box-shadow: inset 0px 0px 3px rgba(255, 255, 255, 0.4);
+}
+
+.image-button:hover {
+box-shadow: 0px 1px 5px rgba(0, 0, 0, 0.2), inset 0px 2px 3px rgba(255, 255, 255, 0.3), inset 0px -1px 3px rgba(0, 0, 0, 0.3)
+}
+
+.image-button:active {
+box-shadow: inset 0px 1px 3px rgba(0, 0, 0, 0.3), inset 0px -2px 3px rgba(255, 255, 255, 0.3),
+}
+
+.activatable:active {
+box-shadow: inset 0px 0px 3px rgba(50, 50, 50, 0.4);
+}
+
+.activatable:hover {
+box-shadow: inset 0px 0px 5px alpha(@accent_color, 0.4);
+}
+
+/* End of code for hover and active states */
+
+/* Code responsible for transparency effects */
+window{
+  background: alpha(@window_bg_color, 0.5);
+}
+
+.sidebar-pane,
+.sidebar,
+.navigation-sidebar {
+  background: transparent;
+}
+
+
+
+/* Lollypop */
+window>deck>grid>headerbar.titlebar>widget>widget>box>image {
+  margin-top: -1px;
+}
+
+window>deck>grid>headerbar.titlebar>box> :nth-child(1) {
+  margin-right: -40px;
+  opacity: 0;
+}
+
+window>deck>grid>headerbar.titlebar>box> :nth-child(2) {
+  margin-right: 27px;
+}
+
+window>deck>grid>headerbar.titlebar>box>.close {
+  margin-right: 0;
+}
+
+window>deck>grid>headerbar.titlebar {
+  background: linear-gradient(90deg,
+      transparent 0%,
+      transparent 197px,
+      @headerbar_shade_color 198px,
+      @headerbar_bg_color 198px,
+      @headerbar_bg_color 100%);
+  border-bottom: none;
+}
+
+/* Builder */
+.org-gnome-Builder paneldockchild.center {
+  background: @window_bg_color;
+}
+
+.org-gnome-Builder.workspace paneldockchild.start {
+  background: transparent;
+}
+
+/* Speedtest (xyz.ketok.Speedtest) */
+.horizontal>gauge.dl.horizontal>overlay>.background {
+  background: transparent;
+}
+
+.horizontal>gauge.up.horizontal>overlay>.background {
+  background: transparent;
+}
+
+/* Gnome Tweaks */
+window>leaflet>box:last-child>scrolledwindow>viewport.frame {
+  background: @window_bg_color;
+}
+
+.tweak-titlebar-left {
+  background: alpha(@window_bg_color, 0.5);
+}
+
+/* Geary */
+.geary-main-layout>leaflet>leaflet>box:first-child,
+.geary-main-layout>leaflet>leaflet>box:first-child>headerbar {
+  background: transparent;
+}
+
+/* Rhythmbox */
+window box:nth-child(2) paned:nth-child(3) paned:nth-child(3) box:nth-child(2) {
+  background: @window_bg_color;
+}
+
+window box:nth-child(2) paned:nth-child(3) box:first-child paned grid .sidebar-toolbar,
+window box:nth-child(2) paned:nth-child(3) box:first-child paned grid .sidebar-toolbar button {
+  background: transparent;
+}
+
+window box toolbar {
+  background: transparent;
+}
+
+/* Disks */
+window>deck>box>leaflet>box:nth-child(3)>stack>statuspage>scrolledwindow>viewport.frame,
+window>deck>box>leaflet>box:nth-child(3)>stack>scrolledwindow>viewport.frame {
+  background: @window_bg_color;
+}
+
+window>deck>box>leaflet>box:nth-child(1)>scrolledwindow treeview.view {
+  background: transparent;
+}
+
+window>deck>box>leaflet>box:nth-child(1)>headerbar.titlebar.windowhandle {
+  background: transparent;
+  border-bottom: none;
+}
+
+.titlebar {
+  background: transparent;
+}
+
+.sidebar, .sidebar-pane {
+background: alpha(@sidebar_bg_color, 0.65);
+border-radius: 12px;
+margin-top: 10px;
+margin-bottom: 10px;
+margin-left: 10px;
+margin-right: 0px;
+border: none;
+box-shadow: 0px 1px 5px rgba(0, 0, 0, 0.2)
+}
+
+.boxed-list {
+background: alpha(@sidebar_bg_color, 0.65);
+}
+/* End of code for transparency effects */
+
+.background {
+border-radius: 15px;
+margin: 0;
+}
+
+.view {
+margin: 10px;
+border-radius: 15px;
+}
+
+.app-version {
+box-shadow: 0px 1px 5px rgba(0, 0, 0, 0.2), inset 0px 2px 3px rgba(255, 255, 255, 0.3), inset 0px -1px 3px rgba(0, 0, 0, 0.3)
+}
+
+.app-version:active {
+box-shadow: inset 0px 1px 3px rgba(0, 0, 0, 0.3), inset 0px -2px 3px rgba(255, 255, 255, 0.3),
+}
+
+.circular {
+box-shadow: inset 0px 3px 5px rgba(255, 255, 255, 0.3), inset 0px -2px 5px rgba(0, 0, 0, 0.3)
+}
+
+slider {
+transition: 0.1s
+}
+
+slider:active {
+box-shadow: inset 0px 2px 3px rgba(255, 255, 255, 0.5), inset 0px -1px 3px rgba(0, 0, 0, 0.5);
+background-color: rgba(255, 255, 255, 0.4);
+}
+
+block {
+box-shadow: inset 0px 1px 1px rgba(255, 255, 255, 0.5), inset 0px -1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.combo:hover {
+box-shadow: inset 0px 3px 5px rgba(255, 255, 255, 0.3), inset 0px -2px 5px rgba(0, 0, 0, 0.3)
+}
+
+.close:hover {
+box-shadow: none
+}
+
+.minimize:hover {
+box-shadow: none
+}
+
+.maximize:hover {
+box-shadow: none
+}
+
+button.image-button image {
+    -gtk-icon-transform: scale(1);
+    transition: all 150ms ease; /* for hover/press animations */
+}
+
+button.image-button:active image {
+    -gtk-icon-transform: scale(0.8); /* grows 10% */
+}
+
+.activatable {
+border-radius: 30px;
+transition: 0.1s
+}
+
+.boxed-list>.activatable {
+border-radius: 0px;
+}
+
+.boxed-list>.activatable:first-child {
+border-top-left-radius: 30px;
+border-top-right-radius: 30px;
+}
+
+.boxed-list>.activatable:last-child {
+border-bottom-left-radius: 30px;
+border-bottom-right-radius: 30px;
+}
+
+.boxed-list>.combo {
+border-radius: 0px;
+}
+
+.boxed-list>.combo:first-child {
+border-top-left-radius: 30px;
+border-top-right-radius: 30px;
+}
+
+.boxed-list>.combo:last-child {
+border-bottom-left-radius: 30px;
+border-bottom-right-radius: 30px;
+}
+
+.boxed-list {
+border-radius: 30px
+}
+
+.horizontal {
+border-radius: 30px;
+}
+
+.activatable {
+border-radius: 30px;
+
+}
+
+.activatable:selected {
+	--ac: alpha(@accent_color, 0.8);
+	background: linear-gradient(oklch(from var(--ac) l c h / alpha), oklch(from var(--ac) calc(l - 0.1) c h / alpha));
+color: #fff;
+box-shadow: 0px 1px 5px rgba(0, 0, 0, 0.2), inset 0px 2px 3px rgba(255, 255, 255, 0.3), inset 0px -1px 3px rgba(0, 0, 0, 0.3)
+}
+
+.nautilus-window {
+margin: 0px
+}
+
+
+.boxed-list {
+border-radius: 30px
+}
+
+.image-button {
+border-radius: 30px
+}
+
+.combo {
+border-radius: 30px
+}
+
+.text-button {
+border-radius: 30px
+}
+
+.windowcontrols button.close:active {
+background-color: red
+}
+
+.message-area {
+border-radius: 30px
+}
+
+
+
+.view > .activatable {
+border-radius: 10px
+}
+
+
+.view > .activatable:selected {
+background-color: rgba(53, 122, 338, 0.5);
+}
+
+.dialog {
+border-radius: 20px;
+padding: 10px
+}
+
+.dialog > .text-button {
+margin: 10px
+
+}
+
+.dialog-action-area > .text-button {
+margin: 5px;
+background: alpha(@sidebar_bg_color, 0.65)
+}
+
+
+.text-button.destructive-action {
+background-color: #ff3333;
+color: #fff
+}
+
+.dialog-action-area {
+border: none
+}
+
+.floating-bar {
+--ac: alpha(@accent_color, 0.8);
+background: linear-gradient(oklch(from var(--ac) l c h / alpha), oklch(from var(--ac) calc(l - 0.1) c h / alpha));
+color: #fff;
+box-shadow: 0px 1px 5px rgba(0, 0, 0, 0.2), inset 0px 2px 3px rgba(255, 255, 255, 0.3), inset 0px -1px 3px rgba(0, 0, 0, 0.3);
+margin-bottom: 5px;
+margin-right: 5px;
+padding: 7px
+}
+
+headerbar > box > button > activatable {
+background-color: red
+}
+
+.linked > .toggle {
+margin-left: 5px;
+}
+
+.frame > picture {
+border-radius: 15px
+}
+
+entry {
+border-radius: 30px;
+margin-right:5px
+}
+
+.accent-button {
+box-shadow: none
+}
+
+toggle-group {
+background: none
+}
+
+.image-button:hover {
+box-shadow: 0px 1px 5px rgba(0, 0, 0, 0.2), inset 0px 2px 3px rgba(255, 255, 255, 0.3), inset 0px -1px 3px rgba(0, 0, 0, 0.3)
+}
+
+.image-button:active {
+box-shadow: inset 0px 1px 3px rgba(0, 0, 0, 0.3), inset 0px -2px 3px rgba(255, 255, 255, 0.3),
+}
+
+.dialog {
+padding: 0px
+}
+
+splitbutton {
+border-radius: 10px
+}
+
+.toggle {
+border-radius: 30px;
+}
+
+.flat, .popup {
+box-shadow: none
+}
+
+.horizontal > stack {
+border-radius: 30px
+}
+
+.editor {
+border-radius: 0px;
+margin: 0px
+}
+
+button {
+border-radius: 30px
+}
+
+mathdisplay>scrolledwindow>textview {
+border: none
+}
+
+background-preview>picture {
+border-radius: 28px
+}
+
+.nautilus-pathbar {
+background: alpha(@sidebar_bg_color, 0.65);
+box-shadow: 0px 1px 5px rgba(0, 0, 0, 0.2);
+box-shadow: 0px 1px 5px rgba(0, 0, 0, 0.2)
+}
+
+/*splitbutton {
+border-radius: 10px
+}
+*/
+
+.test-button-bin {
+border-radius: 30px;
+padding: 5px
+}
+
+switch > slider {
+padding-right: 7px;
+border-radius: 20px
+}
+
+.grouped {
+box-shadow: none
+}
+
+gridview>child:selected{
+background: alpha(@accent_color, 0.5);
+box-shadow: none
+}
+
+statuspage {
+background: transparent
+}
+
+treeview > header > button {
+border-radius: 0px
+}
+
+.history-entry {
+border-radius: 0px
+}
+
+.category-tile {
+border-radius: 100px
+}
+
+.context-tile {
+border: none
+}
+
+.flat:checked {
+box-shadow: 0px 1px 5px rgba(0, 0, 0, 0.2), inset 0px 2px 3px rgba(255, 255, 255, 0.3), inset 0px -1px 3px rgba(0, 0, 0, 0.3)
+}
+
+.frame > listview {
+padding: 0;
+margin: 0;
+border-radius: 0px
+}
+
+.frame > listview > row{
+margin-left: 5px;
+margin-right: 5px
+}
+
+splitbutton {
+border-radius: 10px !important 
+}
+
+.text-button:hover{
+  box-shadow: 0px 1px 5px rgba(0, 0, 0, 0.2), inset 0px 2px 3px rgba(255, 255, 255, 0.3), inset 0px -1px 3px rgba(0, 0, 0, 0.3)
+}
+
+.text-button:active {
+  box-shadow: inset 0px 1px 3px rgba(0, 0, 0, 0.3), inset 0px -2px 3px rgba(255, 255, 255, 0.3),
+}
+
+.linked > .text-button:first-child {
+margin-right: 5px
+}
+
+trough > slider:active {
+background: transparent;
+box-shadow: inset 0px 2px 3px rgba(255, 255, 255, 0.5), inset 0px -1px 3px alpha(@accent_color, 0.5);
+}
+
+slider:active {
+background: transparent;
+}
+
+grid > checkbutton {
+box-shadow: none !important
+}
+
+switch:checked {
+	--ac: alpha(@accent_color, 0.8);
+	background: linear-gradient(oklch(from var(--ac) l c h / alpha), oklch(from var(--ac) calc(l - 0.2) c h / alpha));
+  color: #fff;
+  box-shadow: 0px 1px 5px rgba(0, 0, 0, 0.2), inset 0px 2px 3px rgba(255, 255, 255, 0.3), inset 0px -1px 3px rgba(0, 0, 0, 0.3)
+  }
+  
+switch {
+  box-shadow: inset 0px -2px 3px rgba(255, 255, 255, 0.3), inset 0px 1px 3px rgba(0, 0, 0, 0.3)
+  }
+  
+.image-button > .popup > .toggle {
+  border-radius: 0px;
+  border-top-right-radius: 18px;
+  border-bottom-right-radius: 18px
+}
+
+@keyframes suggested {
+0% {--ac: alpha(@accent_color, 0.8);
+	background: linear-gradient(oklch(from var(--ac) l c h / alpha), oklch(from var(--ac) calc(l - 0.2) c h / alpha));}
+
+50% {--ac: alpha(@accent_color, 0.8);
+	background: linear-gradient(oklch(from var(--ac) calc(l - 0.1) c h / alpha), oklch(from var(--ac) calc(l - 0.3) c h / alpha));}
+
+100% {--ac: alpha(@accent_color, 0.8);
+	background: linear-gradient(oklch(from var(--ac) l c h / alpha), oklch(from var(--ac) calc(l - 0.2) c h / alpha));}
+}
+
+.text-button.suggested-action {
+	animation-name: suggested;
+  	animation-duration: 3s;
+  	animation-iteration-count: infinite;
+  	animation-timing-function: linear
+  color: #fff;
+  box-shadow: 0px 1px 5px rgba(0, 0, 0, 0.2), inset 0px 2px 3px rgba(255, 255, 255, 0.3), inset 0px -1px 3px rgba(0, 0, 0, 0.3)
+}
+
+radio:checked {
+	--ac: alpha(@accent_color, 0.8);
+	background: linear-gradient(oklch(from var(--ac) l c h / alpha), oklch(from var(--ac) calc(l - 0.2) c h / alpha));
+  color: #fff;
+  box-shadow: 0px 1px 5px rgba(0, 0, 0, 0.2), inset 0px 2px 3px rgba(255, 255, 255, 0.3), inset 0px -1px 3px rgba(0, 0, 0, 0.3)
+  }
+  
+window {
+margin: 0
+}
+
+columnview > listview {
+margin: 0;
+border-radius: 0
+}
+
+clamp > list > row {
+border-radius: 30px;
+background: alpha(@sidebar_bg_color, 0.65);
+}
+
+
+preferencesgroup > box > box > widget {
+border-radius: 30px;
+background: alpha(@sidebar_bg_color, 0.65);
+}
+
+.selected-check {
+  --ac: alpha(@accent_color, 1);
+  background: linear-gradient(oklch(from var(--ac) l c h / alpha), oklch(from var(--ac) calc(l - 0.2) c h / alpha));
+  color: #fff;
+  box-shadow: 0px 1px 5px rgba(0, 0, 0, 0.2), inset 0px 2px 3px rgba(255, 255, 255, 0.3), inset 0px -1px 3px rgba(0, 0, 0, 0.3)
+}
+
+window > box > box > box > notebook > header {
+border-radius: 0
+}
+
+.destructive-action > button {
+border-bottom-right-radius: 0px;
+border-top-right-radius: 0px;
+color: white
+}
+
+.destructive-action > menubutton > button {
+border-bottom-left-radius: 0px;
+border-top-left-radius: 0px;
+color: white
+}
+
+toolbarview > toastoverlay > scrolledwindow > columnview {
+margin: 0px;
+border-radius: 0px
+}
+
+scrolledwindow > viewport > box > clamp > list > row {
+border-radius: 0px
+}
+
+scrolledwindow > viewport > box > clamp > list > row:first-child {
+border-top-left-radius: 30px;
+border-top-right-radius: 30px
+}
+
+scrolledwindow > viewport > box > clamp > list > row:last-child {
+border-bottom-left-radius: 30px;
+border-bottom-right-radius: 30px
+}
+
+notebook > header {
+box-shadow: 0px;
+border: none;
+}
+
+tabs {
+background: alpha(@sidebar_bg_color, 0.65);
+border-radius: 30px;
+box-shadow: 0px 1px 5px rgba(0, 0, 0, 0.2);
+padding: 3px;
+margin: 3px
+}
+
+tab {
+border-radius: 30px;
+margin-bottom: 5px;
+box-shadow: none;
+margin: 0px;
+padding-top: 1px;
+padding-bottom: 1px
+}
+
+tab:checked {
+box-shadow: 0px 1px 5px rgba(0, 0, 0, 0.2), inset 0px 2px 3px rgba(255, 255, 255, 0.3), inset 0px -1px 3px rgba(0, 0, 0, 0.3)
+}
+
+checkbutton.text-button {
+box-shadow: none
+}
+
+checkbutton.text-button:hover {
+box-shadow: none
+}
+
+checkbutton.text-button:active {
+box-shadow: none
+}
+
+check:checked {
+--ac: alpha(@accent_color, 0.8);
+	background: linear-gradient(oklch(from var(--ac) l c h / alpha), oklch(from var(--ac) calc(l - 0.1) c h / alpha));
+color: #fff;
+box-shadow: 0px 1px 5px rgba(0, 0, 0, 0.2), inset 0px 2px 3px rgba(255, 255, 255, 0.3), inset 0px -1px 3px rgba(0, 0, 0, 0.3)
+}
+
+.destructive-action {
+background: linear-gradient(red, rgba(200, 0, 0, 1))
+}
+
+viewswitcher {
+background: alpha(@sidebar_bg_color, 0.65);
+border-radius: 30px;
+box-shadow: 0px 1px 5px rgba(0, 0, 0, 0.2)
+}
+
+viewswitcher > button {
+margin: 3px
+}
+
+.resources-columnview > .view {
+border-radius: 0px !important;
+margin: 0px
+}
+
+listview > row > cell > label {
+padding-right: 25px
+}
+
+.card {
+border-radius: 30px;
+background: alpha(@sidebar_bg_color, 0.65);
+box-shadow: 0px 1px 5px rgba(0, 0, 0, 0.2);
+}
+
+.small-graph {
+border-radius: 20px
+}
+
+.resources-columnview {
+border-radius: 0px;
+margin: 0px
+}
+
+clamp > box > .card {
+border-radius: 0px
+}
+
+.vertical > .vertical > .frame > .view {
+margin: 0px
+}
+
+.vertical > .vertical > .frame > .view > .view {
+margin: 2px;
+border-radius: 0px
+}
+
+
+.vertical > .vertical > .frame > .view > .view > row {
+border-radius: 0px
+}
+
+.vertical > .vertical > .frame > .view > .view > row:first-child {
+border-top-left-radius: 12px;
+border-top-right-radius: 12px
+}
+
+.vertical > .vertical > .frame > .view > .view > row:last-child {
+border-bottom-left-radius: 12px;
+border-bottom-right-radius: 12px
+}
+
+spinbutton > button {
+border-radius: 0px
+}
+
+spinbutton > button:last-child {
+border-top-right-radius: 30px;
+border-bottom-right-radius: 30px
+}
+
+spinbutton > button:first-child {
+border-top-left-radius: 30px;
+border-bottom-left-radius: 30px
+}
+
+box > box > list > .activatable, box > box > list > .property {
+padding:5px
+}
+
